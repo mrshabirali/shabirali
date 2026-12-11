@@ -1,3 +1,4 @@
+
 function showQRModal() {
     document.getElementById("qrModal").style.display = "flex";
 }
@@ -6,20 +7,23 @@ function closeModal() {
     document.getElementById("qrModal").style.display = "none";
 }
 
-window.onload = function () {
-    document.getElementById("qrModal").style.display = "none";
-};
+window.addEventListener("click", function(event) {
+    const modal = document.getElementById("qrModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+});
 
 function shareContent() {
     if (navigator.share) {
         navigator.share({
-            title: "Check this out!",
-            text: "Hey, check out this awesome website!",
-            url: "https://www.shabirali.me/shabirali.html"
-        })
-        .then(() => console.log("Shared successfully"))
-        .catch((error) => console.error("Error sharing:", error));
+            title: "Shabir Ali | Software Engineer",
+            text: "Connect with Shabir Ali.",
+            url: "https://www.shabirali.me"
+        }).catch(() => {});
     } else {
-        alert("Sharing not supported on this browser. Copy the link manually.");
+        navigator.clipboard.writeText("https://www.shabirali.me");
+        alert("Profile link copied!");
     }
 }
