@@ -148,25 +148,42 @@
     <script src="assets/js/namecard.js"></script>
 
     <script>
-        function saveContact() {
+        
+async function saveContact() {
 
-            const vcard = [
-                "BEGIN:VCARD",
-                "VERSION:3.0",
-                "FN:Shabir Ali",
-                "N:Ali;Shabir;;;",
-                "TITLE:Software Engineer",
-                "EMAIL:mrshabirali@gmail.com",
-                "URL:https://www.shabirali.me",
-                "URL:https://www.linkedin.com/in/sha-bir-ali/",
-                "END:VCARD"
-            ].join("\r\n");
+    const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:Shabir Ali",
+        "N:Ali;Shabir;;;",
+        "TITLE:Software Engineer",
+        "EMAIL;TYPE=WORK:mrshabirali@gmail.com",
+        "URL:https://www.shabirali.me",
+        "URL:https://www.linkedin.com/in/sha-bir-ali/",
+        "END:VCARD"
+    ].join("\r\n");
 
-            const blob = new Blob([vcard], {
-                type: "text/vcard;charset=utf-8"
+    const file = new File(
+        [vcard],
+        "Shabir-Ali.vcf",
+        { type: "text/vcard" }
+    );
+
+    try {
+
+        if (navigator.canShare &&
+            navigator.canShare({ files: [file] })) {
+
+            await navigator.share({
+                files: [file],
+                title: "Shabir Ali Contact",
+                text: "Save my contact details."
             });
 
-            const url = URL.createObjectURL(blob);
+        } else {
+            // Fallback for unsupported browsers
+
+            const url = URL.createObjectURL(file);
             const link = document.createElement("a");
 
             link.href = url;
@@ -175,6 +192,14 @@
 
             URL.revokeObjectURL(url);
         }
+
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            console.error("Contact sharing failed:", error);
+        }
+    }
+}
+
     </script>
 
 </body>
