@@ -20,7 +20,7 @@ function shareContent() {
         navigator.share({
             title: "Shabir Ali | Software Engineer",
             text: "Connect with Shabir Ali.",
-            url: "https://www.shabirali.me"
+            url: "https://www.shabirali.me/shabirali.html"
         }).catch(() => {});
     } else {
         navigator.clipboard.writeText("https://www.shabirali.me");
