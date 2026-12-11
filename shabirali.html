@@ -1,80 +1,181 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Shabir Ali</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+    <title>Shabir Ali | Digital Business Card</title>
 
-  <link href="assets/img/Bty.png" rel="icon">
+    <link href="assets/img/Bty.png" rel="icon">
 
-  <!-- Google Font: Great Vibes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Vendor CSS Files -->
-   <link href="assets/css/namestyle.css" rel="stylesheet">
-   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="assets/css/namestyle.css" rel="stylesheet">
 </head>
+
 <body>
 
     <div class="card">
-        <div class="name-card great-vibes-regular">
-            Shabir Ali
+
+        <!-- Header -->
+        <div class="card-header">
+            <span class="back-icon">
+                <i class="bi bi-chevron-left"></i>
+            </span>
+
+            <span class="welcome">Welcome</span>
+
+            <div class="header-actions">
+                <i class="bi bi-qr-code" onclick="showQRModal()"></i>
+                <i class="bi bi-share" onclick="shareContent()"></i>
+            </div>
         </div>
-        <div class="contact">
-            <div class="rowss" onclick="window.location.href='mailto:mrshabirali@gmail.com';">
-                <div class="iconp">
+
+        <!-- Profile -->
+        <div class="profile-section">
+
+            <div class="profile-image">
+                <img src="assets/img/shabirali.jpg" alt="Shabir Ali">
+            </div>
+
+            <div class="profile-title">
+                <span class="script-title">Introducing</span>
+
+                <h1>SHABIR ALI</h1>
+
+                <div class="title-decoration">
+                    <span></span>
+                    <i class="bi bi-stars"></i>
+                    <span></span>
+                </div>
+
+                <h2>SOFTWARE ENGINEER</h2>
+            </div>
+
+        </div>
+
+        <!-- Name -->
+        <div class="name-section">
+            <h3 class="script-name">Shabir Ali</h3>
+            <p>Software Developer | ML Engineer | DBA</p>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-section">
+
+            <a href="mailto:mrshabirali@gmail.com" class="contact-row">
+                <div class="contact-icon">
                     <i class="bi bi-envelope"></i>
                 </div>
-                <div class="contactp">
+
+                <div class="contact-details">
+                    <h4>Email Address</h4>
                     <p>mrshabirali@gmail.com</p>
                 </div>
-            </div>
-            <div class="rowss" onclick="window.open('https://www.linkedin.com/in/sha-bir-ali/', '_blank');">
-                <div class="iconp">
+
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/sha-bir-ali/"
+               target="_blank" class="contact-row">
+
+                <div class="contact-icon">
                     <i class="bi bi-linkedin"></i>
                 </div>
-                <div class="contactp">
-                    <p>mrshabirali</p>
+
+                <div class="contact-details">
+                    <h4>LinkedIn Profile</h4>
+                    <p>linkedin.com/in/sha-bir-ali</p>
                 </div>
-            </div>
-            <div class="rowss" onclick="window.open('https://www.shabirali.me', '_blank');">
-                <div class="iconp">
+
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+            <a href="https://www.shabirali.me"
+               target="_blank" class="contact-row">
+
+                <div class="contact-icon">
                     <i class="bi bi-globe"></i>
                 </div>
-                <div class="contactp">
-                    <p>shabirali.me</p>
-                </div>
-            </div>
-        </div>
-        <div class="sharebutton">
-            <div class="row">
-                <div class="iconp" onclick="showQRModal()">
-                    <i class="bi bi-qr-code" style="font-size: 2rem; "></i> <!-- QR Icon -->
-                </div>
-                <div class="iconp" onclick="shareContent()">
-                    <i class="bi bi-share" style="font-size: 2rem; "></i> <!-- Share Icon -->
-                </div>
-            </div>
 
-            <!-- QR Code Pop-up Modal -->
-            <div id="qrModal" class="modal">
-                <div class="modal-content">
-                    <span class="close" style="color: brown;" onclick="closeModal()">&times;</span>
-                    <h3 style="color: black;">Scan & Download QR</h3>
-                    <img id="qrCodeImage" src="assets/img/qrimage.png" alt="QR Code">
-                    <a id="downloadQR" href="assets/img/qrimage.png" download="qrimage.png">Download</a>
+                <div class="contact-details">
+                    <h4>Personal Website</h4>
+                    <p>www.shabirali.me</p>
                 </div>
+
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+        </div>
+
+        <!-- Save Contact -->
+        <div class="save-section">
+            <button class="save-button" onclick="saveContact()">
+                <i class="bi bi-person-plus"></i>
+                Save Contact
+            </button>
+        </div>
+
+        <!-- QR Modal -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content">
+
+                <span class="close" onclick="closeModal()">&times;</span>
+
+                <h3>Scan & Connect</h3>
+
+                <img src="assets/img/qrimage.png" alt="QR Code">
+
+                <a href="assets/img/qrimage.png"
+                   download="Shabir-Ali-QR.png">
+                    Download QR
+                </a>
+
             </div>
         </div>
+
     </div>
 
-    <!-- Template Main JS File -->
-  <script src="assets/js/namecard.js"></script>
+    <script src="assets/js/namecard.js"></script>
+
+    <script>
+        function saveContact() {
+
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Shabir Ali",
+                "N:Ali;Shabir;;;",
+                "TITLE:Software Engineer",
+                "EMAIL:mrshabirali@gmail.com",
+                "URL:https://www.shabirali.me",
+                "URL:https://www.linkedin.com/in/sha-bir-ali/",
+                "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vcard], {
+                type: "text/vcard;charset=utf-8"
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "Shabir-Ali.vcf";
+            link.click();
+
+            URL.revokeObjectURL(url);
+        }
+    </script>
+
 </body>
 </html>
