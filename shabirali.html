@@ -148,19 +148,14 @@
     <script src="assets/js/namecard.js"></script>
 
     <script>
-        
-
-function saveContact() {
-
+   function saveContact() {
     const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "N:Ali;Shabir;;;",
         "FN:Shabir Ali",
         "TITLE:Software Engineer",
-        "EMAIL;TYPE=WORK:mrshabirali@gmail.com",
+        "EMAIL:mrshabirali@gmail.com",
         "URL:https://www.shabirali.me",
-        "URL:https://www.linkedin.com/in/sha-bir-ali/",
         "END:VCARD"
     ].join("\r\n");
 
@@ -169,13 +164,13 @@ function saveContact() {
     });
 
     const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
 
-    // Open native contact preview where supported
-    window.location.href = url;
+    link.href = url;
+    link.download = "Shabir-Ali.vcf";
+    link.click();
 
-    setTimeout(() => {
-        URL.revokeObjectURL(url);
-    }, 60000);
+    URL.revokeObjectURL(url);
 }
     </script>
 
