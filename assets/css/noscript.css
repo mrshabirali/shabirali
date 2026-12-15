@@ -1,0 +1,6 @@
+html,body{overflow:auto}
+#stage{position:static;animation:none}
+.panel{position:static;opacity:1;visibility:visible;pointer-events:auto;filter:none;clip-path:none;transform:none;min-height:100vh}
+.rev{opacity:1;transform:none}
+h1.hero-title .wi{animation:none;transform:none}
+.dots,.pager,.arrows,.hint,.cursor-dot,.cursor-ring{display:none}
